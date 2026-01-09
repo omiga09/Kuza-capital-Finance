@@ -1,0 +1,211 @@
+spring:
+  main:
+    web-application-type: servlet
+  application:
+    name: KUZA CAPITAL FINANCE
+
+  # === DATABASE ===
+  datasource:
+    url: jdbc:mysql://localhost:3306/kuza_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: omar
+    password: omar@3000
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # === JPA & HIBERNATE ===
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+
+  # === LIQUIBASE ===
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+    clear-checksums: true
+
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 500MB
+      file-size-threshold: 5MB
+      location: ${java.io.tmpdir}
+
+  # === EMAIL ===
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: "info@mmconnectafrica.com"
+    password: "drwf uylh sgid zbzm"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 10000
+          timeout: 20000
+          writetimeout: 20000
+    test-connection: true
+
+  # === JACKSON ===
+  jackson:
+    default-property-inclusion: non_null
+
+# === APP CUSTOM CONFIG ===
+app:
+  upload-dir: ./uploads
+  logging:
+    dir: ./application/logs
+
+    tiketika:
+      public-base-url: http://localhost:8080
+
+  jwt:
+    secret: ${JWT_SECRET:your-very-secure-jwt-secret-key-256-bits-long}
+    expiration-ms: 86400000
+  otp:
+    expiry-minutes: 3
+    max-attempts: 3
+    resend-cooldown-seconds: 60
+  sms:
+    url: https://bulksms.fasthub.co.tz
+    clientId: "54637ab2-1ab8-4bf7-b6e8-ec8969b6decd"
+    clientSecret: "e3e568c6-5103-4447-b830-62ac747d470b"
+    source: KUZACAPITAL
+    enabled: true
+
+# === SERVER ===
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# === LOGGING ===
+logging:
+  level:
+    com.tiketika: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# === CORS ===
+cors:
+  allowed-origins:
+    - http://localhost:3000
+    - http://localhost:3001
+    - https://kuza-sokoni.com
+    - https://admin.kuza-sokoni.com
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+
+# === ACTUATOR ===
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: health,info,metrics
+#  endpoint:
+#    health:
+#      show-details: always
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+# === SWAGGER ===
+springdoc:
+  swagger-ui:
+    path: /docs
+
+vodacom:
+  v_merchant_code: 340348
+  v_client_secret: qY1FSr0U8AUs4D4Lj3GHKA4oULcT4YCG
+  v_baseurl: https://openapi.m-pesa.com/sandbox/ipg/v2/vodacomTZN
+  v_origin: http://127.0.0.1
+  v_public_key: |
+    MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEArv9yxA69XQKBo24BaF/D+fvlqmGdYjqLQ5WtNBb5tquqGvAvG3WMFETVUSow/LizQalxj2ElMVrUmzu5mGGkxK08bWEXF7a1DEvtVJs6nppIlFJc2SnrU14AOrIrB28ogm58JjAl5BOQawOXD5dfSk7MaAA82pVHoIqEu0FxA8BOKU+RGTihRU+ptw1j4bsAJYiPbSX6i71gfPvwHPYamM0bfI4CmlsUUR3KvCG24rB6FNPcRBhM3jDuv8ae2kC33w9hEq8qNB55uw51vK7hyXoAa+U7IqP1y6nBdlN25gkxEA8yrsl1678cspeXr+3ciRyqoRgj9RD/ONbJhhxFvt1cLBh+qwK2eqISfBb06eRnNeC71oBokDm3zyCnkOtMDGl7IvnMfZfEPFCfg5QgJVk1msPpRvQxmEsrX9MQRyFVzgy2CWNIb7c+jPapyrNwoUbANlN8adU1m6yOuoX7F49x+OjiG2se0EJ6nafeKUXw/+hiJZvELUYgzKUtMAZVTNZfT8jjb58j8GVtuS+6TM2AutbejaCV84ZK58E2CRJqhmjQibEUO6KPdD7oTlEkFy52Y1uOOBXgYpqMzufNPmfdqqqSM4dU70PO8ogyKGiLAIxCetMjjm6FCMEA3Kc8K0Ig7/XtFm9By6VxTJK1Mg36TlHaZKP6VzVLXMtesJECAwEAAQ==
+
+azampay:
+  authUrl: https://authenticator.azampay.co.tz
+  baseUrl: https://checkout.azampay.co.tz
+  appName: Tiketika
+  client_id: "e6da8dbf-ec6b-4b41-9866-29e1208b1d27"
+  client_secret: "CAC3+1+g9wtquI76OC0Msq1d8FdCS1PDZ+hIdQ9JJyQFeW2BhGwGarZkTJF//1v9zfSRsD090MCHrAr/TCL7SzeqNI8qT21VZ/5jHo1zbN4eHXhK15tRGyU2dVEkMnBhmVXY2DAjl9L/pBMPky86Kj2wmQkJe5ZxxpCFFWsBcJTLqYjNmlQP+nxKsL8hQX8x9Qsh50Tu7NsVjywirJELySkY6x6am4blypAH/G/BeqrKmY8vxVhul4EguX8h1QTAo2hkNQy/9JDLFgSITMLOteXppO8PCrvR60+1WgMliJHEi4MbIbRrxjJPRGrrRctRORjJl3jGshNL5fQNO/3yJdGmHB/HSmQolZwStmTfj+C47nuQ+UIlgmRRU6wtbhE84VC4A+qRRQWhWnD5c84810DexYpHY++lNEQPKL1agd8xn8Fq3U0bMf9Icy+tADuML5liEHrHbhA89kp28KJntLN1/vMQWOSLiKfRqHwvpJoOa/AW6w3rH0kJJuMfRSM/PxILNuRPXxu6dBuaxJlrMyZFfyZEy8tji6E66zenrgLHjLnY0PiNzbkFqEdSUOzUIEcub1Z3pquxa2eIU+lYi9O6NX0+r+QKLhRA8x/ezfG+uZnGLCkBTtllc8L36FMH8vqKiFf3T8IAd/tSQsvN15uYHb6M6prKIpVHnSQFhV0="
+
+dpo:
+  callback: https://engine.tiketika.co.tz/api/v1/payments/callback/dpo
+  cancel: https://engine.tiketika.co.tz/api/v1/payments/dpo/cancel
+  company:
+    token: "6CEB4067-54F2-4EE7-8187-91B643BD118F"
+
+
+tiketika:
+  notifications:
+    # Scheduler Configuration
+    scheduler:
+      enabled: true
+      batch-size: 50
+      stuck-threshold-minutes: 15
+      cleanup-days: 30
+
+    # System Default SMS Configuration
+    sms:
+      default-provider: FASTHUB
+
+    # Brand Configuration
+    brand:
+      name: Tiketika
+      logoResource: templates/assets/tiketika-brand-bw.png
+      support-email: support@tiketika.co.tz
+      support-phone: +255 750 011 860
+
+beem:
+  api:
+    key: "afe4247567074867"
+  secret:
+    key: "MWVjN2UxY2U2OWM5ZGRkYzJiMWYxMDcyODRiODZkMjk4NmQyMDE5NGU5ZTU3OTk0ZTNiZmY1YzNjYzViOWIwNw=="
+  sender:
+    id: "Tiketika"
+
+# Africa's Talking Configuration (System Default)
+africas:
+  talking:
+    api:
+      key: ${AFRICAS_TALKING_API_KEY:your-api-key}
+    username: ${AFRICAS_TALKING_USERNAME:your-username}
+
+
+fasthub:
+  client:
+    id: "54637ab2-1ab8-4bf7-b6e8-ec8969b6decd"
+    secret: "e3e568c6-5103-4447-b830-62ac747d470b"
+  source: "KUZACAPITAL"
+  enabled: true
+  api:
+    url: https://bulksms.fasthub.co.tz

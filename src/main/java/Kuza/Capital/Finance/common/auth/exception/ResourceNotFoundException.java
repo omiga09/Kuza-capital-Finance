@@ -1,0 +1,10 @@
+package Kuza.Capital.Finance.common.auth.exception;
+
+
+public class ResourceNotFoundException extends RuntimeException {
+        public ResourceNotFoundException(String message) {
+
+            super(message);
+        }
+
+}
